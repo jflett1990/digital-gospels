@@ -1,0 +1,194 @@
+@import "tailwindcss";
+@import "./RetroStyles.css";
+
+@theme {
+  --color-terminal-black: #121211;
+  /* Updated to darker black as requested */
+  --color-terminal-amber: #FFB000;
+  --color-terminal-green: #33FF00;
+  --color-terminal-red: #FF3333;
+  --font-mono: 'VT323', monospace;
+  /* Updated to VT323 */
+  --font-serif: "Crimson Text", serif;
+
+  /* ASCII Ripple Variables */
+  --color-bg: #121211;
+  --color-text: #f9f9f7;
+  --color-muted: #bdbdbd;
+  --u-thickness: 1.1px;
+  --u-spacing: 0.4rem;
+  --u-offset: 0.2rem;
+}
+
+body {
+  background-color: var(--color-terminal-black);
+  color: var(--color-terminal-green);
+  font-family: var(--font-mono);
+  overflow: hidden;
+  font-size: 1.6em;
+  /* Increased font size for legibility */
+  margin: 0;
+  padding: 0;
+  text-shadow: 0 0 2px rgba(51, 255, 0, 0.4);
+  /* Added subtle glow/shadow for contrast */
+  line-height: 1.4;
+}
+
+/* Custom Scrollbar for Webkit - Overriding retro styles slightly to keep functionality but hidden */
+::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes glitch-1 {
+  0% {
+    transform: translate(0);
+  }
+
+  20% {
+    transform: translate(-2px, 2px);
+  }
+
+  40% {
+    transform: translate(-2px, -2px);
+  }
+
+  60% {
+    transform: translate(2px, 2px);
+  }
+
+  80% {
+    transform: translate(2px, -2px);
+  }
+
+  100% {
+    transform: translate(0);
+  }
+}
+
+@keyframes glitch-2 {
+  0% {
+    transform: translate(0);
+  }
+
+  20% {
+    transform: translate(2px, -2px);
+  }
+
+  40% {
+    transform: translate(2px, 2px);
+  }
+
+  60% {
+    transform: translate(-2px, -2px);
+  }
+
+  80% {
+    transform: translate(-2px, 2px);
+  }
+
+  100% {
+    transform: translate(0);
+  }
+}
+
+.animate-glitch-1 {
+  animation: glitch-1 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94) both infinite;
+}
+
+.animate-glitch-2 {
+  animation: glitch-2 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94) reverse both infinite;
+}
+
+@keyframes glitch-severe {
+  0% {
+    clip-path: inset(20% 0 80% 0);
+    transform: translate(-4px, 4px);
+  }
+
+  10% {
+    clip-path: inset(60% 0 10% 0);
+    transform: translate(4px, -4px);
+  }
+
+  20% {
+    clip-path: inset(40% 0 50% 0);
+    transform: translate(-4px, 4px);
+  }
+
+  30% {
+    clip-path: inset(80% 0 5% 0);
+    transform: translate(4px, -4px);
+  }
+
+  40% {
+    clip-path: inset(10% 0 70% 0);
+    transform: translate(-4px, 4px);
+  }
+
+  50% {
+    clip-path: inset(30% 0 20% 0);
+    transform: translate(4px, -4px);
+  }
+
+  60% {
+    clip-path: inset(70% 0 10% 0);
+    transform: translate(-4px, 4px);
+  }
+
+  70% {
+    clip-path: inset(15% 0 60% 0);
+    transform: translate(4px, -4px);
+  }
+
+  80% {
+    clip-path: inset(55% 0 30% 0);
+    transform: translate(-4px, 4px);
+  }
+
+  90% {
+    clip-path: inset(25% 0 40% 0);
+    transform: translate(4px, -4px);
+  }
+
+  100% {
+    clip-path: inset(20% 0 80% 0);
+    transform: translate(0);
+  }
+}
+
+.animate-glitch-severe {
+  animation: glitch-severe 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94) both infinite;
+}
+
+@keyframes glitch-noise {
+
+  0%,
+  100% {
+    opacity: 0;
+    transform: scale(1);
+  }
+
+  10% {
+    opacity: 0.5;
+    transform: scale(1.1) translateX(-2px);
+  }
+
+  20% {
+    opacity: 0;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 0.3;
+    transform: scale(0.9) translateX(2px);
+  }
+
+  80% {
+    opacity: 0;
+    transform: scale(1);
+  }
+}
+
+.animate-glitch-noise {
+  animation: glitch-noise 2s linear infinite;
+}
