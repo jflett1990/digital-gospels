@@ -24,7 +24,7 @@ body {
   background-color: var(--color-terminal-black);
   color: var(--color-terminal-green);
   font-family: var(--font-mono);
-  overflow: hidden;
+  overflow: auto;
   font-size: 1.6em;
   /* Increased font size for legibility */
   margin: 0;

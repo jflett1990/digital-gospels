@@ -242,7 +242,7 @@ const AsciiLink = ({ href, children, className = "", onClick, ...props }) => {
         <a
             ref={linkRef}
             href={href}
-            className={`relative inline-block cursor-pointer select-none ${className}`}
+            className={`relative inline-block cursor-pointer ${className}`}
             onClick={(e) => {
                 if (onClick) onClick(e);
             }}
